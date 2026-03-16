@@ -1,0 +1,44 @@
+{
+  "entities": {
+    "students": {
+      "title": "Student",
+      "description": "Student information and registration details",
+      "type": "object",
+      "properties": {
+        "firstName": { "type": "string", "description": "First name of the student" },
+        "lastName": { "type": "string", "description": "Last name of the student" },
+        "email": { "type": "string", "format": "email", "description": "Email address" },
+        "phone": { "type": "string", "description": "Phone number" },
+        "dateOfBirth": { "type": "string", "format": "date", "description": "Date of birth" },
+        "registrationDate": { "type": "string", "format": "date", "description": "Date of registration" },
+        "program": { "type": "string", "description": "Academic program" },
+        "level": { "type": "string", "description": "Academic level (e.g., L1, L2, M1)" },
+        "status": { "type": "string", "enum": ["Active", "Inactive", "Pending"], "description": "Current status" },
+        "avatar": { "type": "string", "description": "URL to student avatar" }
+      },
+      "required": ["firstName", "lastName", "email", "program", "status"]
+    },
+    "programs": {
+      "title": "Program",
+      "description": "Academic programs offered",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Name of the program" },
+        "code": { "type": "string", "description": "Program code" },
+        "description": { "type": "string", "description": "Program description" },
+        "duration": { "type": "string", "description": "Duration of the program" }
+      },
+      "required": ["name", "code"]
+    }
+  },
+  "firestore": {
+    "students": {
+      "schema": "students",
+      "description": "Collection of student records"
+    },
+    "programs": {
+      "schema": "programs",
+      "description": "Collection of academic programs"
+    }
+  }
+}
